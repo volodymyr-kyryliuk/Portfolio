@@ -42,3 +42,11 @@ footer{padding-bottom:90px}
 .fade{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s ease}.fade.in{opacity:1;transform:none}
 @media(max-width:700px){.gal{margin:16px 0}}
 .bio .motto{font-size:clamp(28px,4vw,52px);font-weight:500;line-height:1.15;letter-spacing:-.02em;margin-bottom:28px}
+
+.flow{display:flex;flex-direction:column;gap:var(--g);padding:20px clamp(16px,3vw,44px) 40px;--g:clamp(12px,2.2vw,32px)}
+.flow .seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
+.flow .col{display:flex;flex-direction:column;gap:var(--g);min-width:0}
+.flow .tile{position:relative;display:block;width:100%;padding:0;border:0;background:#f4f4f4;cursor:zoom-in}
+.flow .tile img{display:block;width:100%;height:100%;object-fit:cover}
+.flow .tile.white::after{content:"";position:absolute;inset:0;border:1px solid #e2e2e2;pointer-events:none}
+@media(max-width:700px){.flow .seg{grid-template-columns:1fr}.flow .col{display:contents}}
