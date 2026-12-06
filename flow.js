@@ -6,7 +6,7 @@ const MANIFEST={"key-visuals": [["01.webp", 641, 900, 0], ["02.webp", 1413, 2000
 const g=document.querySelector(".flow"),box=document.getElementById("box"),big=box.querySelector("img"),key=g.dataset.key,files=MANIFEST[key]||[],srcs=files.map(f=>"images/"+key+"/"+f[0]);let cur=0;
 const WIDE=1.25;
 function tile(i){const [f,w,h,white]=files[i],b=document.createElement("button");b.className="tile"+(white?" white":"");b.style.aspectRatio=w+"/"+h;b.setAttribute("aria-label","Open image "+(i+1));
- const m=new Image();m.alt=key+" "+(i+1);m.width=w;m.height=h;m.decoding="async";if(i>1)m.loading="lazy";m.src=srcs[i];b.append(m);b.onclick=()=>{show(i);box.showModal()};if(window.reveal)window.reveal(b);return b}
+ const m=new Image();m.alt=key+" "+(i+1);m.width=w;m.height=h;m.decoding="async";if(i>1)m.loading="lazy";let tries=0;m.onerror=()=>{if(tries++<4)setTimeout(()=>{m.src=srcs[i]+"?r="+tries},1200*tries)};m.src=srcs[i];b.append(m);b.onclick=()=>{show(i);box.showModal()};if(window.reveal)window.reveal(b);return b}
 function build(){
  g.replaceChildren();let seg=null;
  const mk=()=>{const s=document.createElement("div");s.className="seg";const c=[document.createElement("div"),document.createElement("div")];c.forEach(x=>{x.className="col";s.append(x)});s.cols=c;s.hs=[0,0];g.append(s);return s};
