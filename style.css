@@ -50,3 +50,8 @@ footer{padding-bottom:90px}
 .flow .tile img{display:block;width:100%;height:100%;object-fit:cover}
 .flow .tile.white::after{content:"";position:absolute;inset:0;border:1px solid #e2e2e2;pointer-events:none}
 @media(max-width:700px){.flow .seg{grid-template-columns:1fr}.flow .col{display:contents}}
+
+.cookie{position:fixed;left:16px;bottom:16px;z-index:20;max-width:320px;background:#fff;border:1px solid #e2e2e2;padding:14px 16px;font-size:13px;line-height:1.4;color:#111;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.cookie.show{opacity:1;transform:none}.cookie p{margin:0 0 10px}.cookie div{display:flex;gap:16px}
+.cookie button{font:inherit;background:none;border:0;padding:0;color:#111;cursor:pointer;border-bottom:1px solid #111}.cookie button:hover{opacity:.55}
+@media(max-width:700px){.cookie{left:12px;right:72px;bottom:12px;max-width:none}}
